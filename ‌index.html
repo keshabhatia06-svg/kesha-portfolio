@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Kesha • Designer • Blogger • Student</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBF7FF;
+      --card: #FFFFFF;
+      --muted: #6B6B7A;
+      --accent: #8E6CFF;
+      --accent-2: #F6C6D6;
+      --accent-light: rgba(142,108,255,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(900px 500px at 10% 10%, rgba(142,108,255,0.07), transparent),
+                  radial-gradient(600px 400px at 90% 80%, rgba(246,198,214,0.18), transparent),
+                  var(--bg);
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* HERO */
+    .hero-card {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 28px 36px;
+      box-shadow: 0 8px 32px rgba(142,108,255,0.08);
+      border: 1px solid rgba(142,108,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    @media(max-width:640px){ .hero-card { flex-direction: column; text-align: center; } }
+
+    /* FIXED: ring and image properly sized */
+    .hero-avatar-ring {
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      border: 4px solid white;
+      display: block;
+    }
+    /* 🔥 CONTACT FORM - PREMIUM STYLE */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(142,108,255,0.15);
+  background: rgba(255,255,255,0.7);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  color: #333;
+  transition: all 0.25s ease;
+}
+
+/* focus effect */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(142,108,255,0.15);
+  background: white;
+}
+
+/* placeholder */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #9aa0a6;
+}
+
+/* textarea resize control */
+.contact-form textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* button full width */
+.contact-form button {
+  width: 100%;
+  justify-content: center;
+}
+
+/* DARK MODE SUPPORT */
+body.dark .contact-form input,
+body.dark .contact-form textarea {
+  background: rgba(255,255,255,0.05);
+  color: #eee;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+body.dark .contact-form input::placeholder,
+body.dark .contact-form textarea::placeholder {
+  color: #aaa;
+}
+
+body.dark .contact-form input:focus,
+body.dark .contact-form textarea:focus {
+  background: rgba(255,255,255,0.08);
+}
+
+    /* text shifted slightly right via padding */
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      padding-left: 8px;
+    }
+    .hi-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent), #a9eafb);
+      color: white; font-size: 13px; font-weight: 600;
+      padding: 5px 14px; border-radius: 999px; width: fit-content;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 700; line-height: 1.2;
+    }
+    .hero-tag { color: var(--muted); font-size: 14px; }
+    .hero-lead { color: #3b3b4a; font-size: 14.5px; line-height: 1.7; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .btn {
+      padding: 9px 16px; border-radius: 12px; font-size: 13.5px;
+      font-weight: 600; cursor: pointer; border: none;
+      text-decoration: none; font-family: 'Poppins', sans-serif;
+      transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #6b8bff);
+      color: white; box-shadow: 0 6px 18px rgba(142,108,255,0.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(142,108,255,0.35); }
+    .btn-ghost {
+      background: transparent; color: var(--accent);
+      border: 1.5px solid rgba(142,108,255,0.3);
+    }
+    .btn-ghost:hover { background: var(--accent-light); }
+    .btn-plain { background: rgba(0,0,0,0.05); color: #333; }
+    .btn-plain:hover { background: rgba(0,0,0,0.09); }
+    .social-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .social-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; text-decoration: none;
+      border: 1px solid rgba(142,108,255,0.15);
+      color: var(--accent); background: var(--accent-light); transition: all 0.2s;
+    }
+    .social-pill:hover { background: rgba(142,108,255,0.15); }
+
+    /* PANELS */
+    .main-panels {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media(max-width:900px){ .main-panels { grid-template-columns: 1fr; } }
+    .left-panel { display: flex; flex-direction: column; gap: 20px; }
+    .right-panel { display: flex; flex-direction: column; }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 24px rgba(12,12,12,0.05);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .sec-title {
+      font-size: 17px; font-weight: 700; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sec-sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .scroll-hint {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; color: var(--muted);
+      background: rgba(142,108,255,0.06);
+      padding: 3px 9px; border-radius: 999px; margin-left: auto;
+    }
+
+    /* BLOGS */
+    .blogs-scroll {
+      display: flex; flex-direction: column; gap: 12px;
+      max-height: 370px; overflow-y: auto; padding-right: 6px;
+      scrollbar-width: thin; scrollbar-color: rgba(142,108,255,0.25) transparent;
+    }
+    .blogs-scroll::-webkit-scrollbar { width: 5px; }
+    .blogs-scroll::-webkit-scrollbar-thumb { background: rgba(142,108,255,0.25); border-radius: 999px; }
+    .blog-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(142,108,255,0.03), rgba(246,198,214,0.05));
+      border: 1px solid rgba(142,108,255,0.07);
+      text-decoration: none; color: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .blog-item:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(142,108,255,0.1); }
+    .blog-thumb {
+      width: 76px; height: 60px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #e8e0ff, #f9d6e5);
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+    }
+    .blog-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .blog-info p { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 6px; }
+    .read-link {
+      font-size: 12px; font-weight: 600; color: var(--accent);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+
+    /* BOTTOM ROW */
+    .bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media(max-width:600px){ .bottom-row { grid-template-columns: 1fr; } }
+    .projects-list { display: flex; flex-direction: column; gap: 10px; }
+    .project-row {
+      display: flex; align-items: flex-start; gap: 14px; padding: 12px;
+      border-radius: 12px; background: rgba(142,108,255,0.03);
+      border: 1px solid rgba(142,108,255,0.07); transition: background 0.2s;
+    }
+    .project-row:hover { background: rgba(142,108,255,0.07); }
+    .proj-dot {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--accent), #a46bff); font-size: 20px;
+    }
+    .proj-title { font-size: 14px; font-weight: 700; }
+    .proj-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+
+    /* CONNECT */
+    .connect-card {
+      background: linear-gradient(135deg, rgba(142,108,255,0.06), rgba(246,198,214,0.12));
+      border-radius: 18px; padding: 22px;
+      border: 1px solid rgba(142,108,255,0.12);
+    }
+    .connect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .connect-item {
+      display: flex; flex-direction: column; gap: 2px; padding: 12px;
+      background: white; border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.05);
+      text-decoration: none; color: inherit; transition: box-shadow 0.2s;
+    }
+    .connect-item:hover { box-shadow: 0 4px 14px rgba(142,108,255,0.12); }
+    .connect-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .connect-val { font-size: 13px; font-weight: 600; color: var(--accent); word-break: break-all; }
+
+    /* DESIGNS */
+    .designs-scroll {
+      display: flex; flex-direction: column; gap: 12px;
+      max-height: 560px; overflow-y: auto; padding-right: 4px;
+      scrollbar-width: thin; scrollbar-color: rgba(142,108,255,0.25) transparent;
+    }
+    .designs-scroll::-webkit-scrollbar { width: 5px; }
+    .designs-scroll::-webkit-scrollbar-thumb { background: rgba(142,108,255,0.25); border-radius: 999px; }
+    .design-item {
+      position: relative; border-radius: 14px; overflow: hidden;
+      width: 100%; height: 160px;
+      background: linear-gradient(135deg, #e8e0ff, #f9d6e5);
+      border: 1.5px solid rgba(142,108,255,0.12); flex-shrink: 0;
+    }
+    .design-item a { display: block; width: 100%; height: 100%; text-decoration: none; }
+    .design-item img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top; display: block;
+      transition: transform 0.4s ease;
+    }
+    .design-item:hover img { transform: scale(1.05); }
+    .design-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(60,30,160,0.75) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s ease;
+      display: flex; align-items: flex-end;
+      justify-content: space-between; padding: 12px 14px;
+    }
+    .design-item:hover .design-overlay { opacity: 1; }
+    .design-num {
+      position: absolute; top: 10px; left: 12px;
+      background: rgba(255,255,255,0.93); color: var(--accent);
+      font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .design-hover-label { color: white; font-size: 13px; font-weight: 600; }
+    .design-open-btn {
+      background: white; color: var(--accent);
+      font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.1);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #8E6CFF;
+}
+
+    /* FOOTER */
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 12px 0 6px; }
+
+    /* ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(10px); transition: all .65s cubic-bezier(.2,.9,.2,1); }
+    .fade-up.show { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="fade-up">
+    <div class="hero-card">
+      <div class="hero-avatar-ring">
+        <img src="kesha.jpeg" alt="Kesha">
+      </div>
+      <div class="hero-text">
+        <span class="hi-badge">Hi — I'm Kesha ✨</span>
+        <div class="hero-name">Kesha Bhatia</div>
+        <div class="hero-tag">Designer • Blogger • B.Tech CSE (AI-ML) Student</div>
+        <p class="hero-lead">I blend creativity with technology — designing scroll-stopping posts , writing blogs that matter, and building small web projects that solve tiny problems.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="goTo('projects')">💻 View Projects</button>
+          <button class="btn btn-ghost" onclick="goTo('connect')">📬 Let's Connect</button>
+          <a class="btn btn-plain" href="https://drive.google.com/uc?export=download&id=11jmrZ5WCJ6OzsfzLgFOnJOOWOdy_vaMS">📄 Resume</a>
+        </div>
+        <div class="social-row">
+          <a class="social-pill" href="mailto:keshabhatia06@gmail.com">✉️ Email</a>
+          <a class="social-pill" href="https://www.instagram.com/designs.by._08?igsh=MXUweDdhejR1NHk3bA==" target="_blank">📸 Instagram</a>
+          <a class="social-pill" href="#" target="_blank">💼 LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN PANELS -->
+  <div class="main-panels">
+
+    <!-- LEFT -->
+    <div class="left-panel">
+
+      <!-- BLOGS -->
+      <div class="card fade-up" id="blogs">
+        <div class="sec-title">📝 My Blogs <span class="scroll-hint">↕ scroll</span></div>
+        <p class="sec-sub">Writing about life, habits, money and more.</p>
+        <div class="blogs-scroll">
+          <a class="blog-item" href="https://simplifylifewithkritu.blogspot.com/2025/10/digital-detox-how-to-reduce-screen-time.html" target="_blank">
+            <div class="blog-thumb">🧘</div>
+            <div class="blog-info">
+              <h4>Digital Detox: Reclaim Your Focus</h4>
+              <p>Break free from screens and rediscover peace of mind in a connected world.</p>
+              <span class="read-link">Read blog →</span>
+            </div>
+          </a>
+          <a class="blog-item" href="https://simplifylifewithkritu.blogspot.com/2025/10/the-power-of-small-daily-habits.html" target="_blank">
+            <div class="blog-thumb">🌱</div>
+            <div class="blog-info">
+              <h4>The Power of Small Daily Habits</h4>
+              <p>Consistency beats intensity — discover how tiny actions shape big success.</p>
+              <span class="read-link">Read blog →</span>
+            </div>
+          </a>
+          <a class="blog-item" href="https://smartmoneybykritu.blogspot.com/2025/10/why-everyone-should-learn-to-budget.html" target="_blank">
+            <div class="blog-thumb">💰</div>
+            <div class="blog-info">
+              <h4>Why Everyone Should Learn to Budget First</h4>
+              <p>Master money with the 50/30/20 rule and make your income work for you.</p>
+              <span class="read-link">Read blog →</span>
+            </div>
+          </a>
+          <a class="blog-item" href="https://hustlewithkritu.blogspot.com/2026/01/why-youre-stuck-5-invisible-habits.html" target="_blank">
+            <div class="blog-thumb">💡</div>
+            <div class="blog-info">
+              <h4>5 invisible habits that are killing your progress</h4>
+              <p>Turn your creativity into income with these smart and simple side hustles.</p>
+              <span class="read-link">Read blog →</span>
+            </div>
+          </a>
+          <a class="blog-item" href="https://hustlewithkritu.blogspot.com/2026/02/why-you-dont-need-one-single-purpose-to.html" target="_blank">
+            <div class="blog-thumb">🤖</div>
+            <div class="blog-info">
+              <h4>Why you don't need one purpose of life </h4>
+              <p>Jack of all trades master of none, but often times better than master of one .</p>
+              <span class="read-link">Read blog →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- PROJECTS + CONNECT -->
+      <div class="bottom-row">
+        <div class="card fade-up" id="projects">
+          <div class="sec-title">💻 My Projects</div>
+          <p class="sec-sub">Mini projects I built.</p>
+          <div class="projects-list">
+            <div class="project-row">
+              <div class="proj-dot">🌐</div>
+              <div>
+                <div class="proj-title">Mini Portfolio Site</div>
+                <div class="proj-desc">My first HTML/CSS project — this very site.</div>
+              </div>
+            </div>
+            <div class="project-row">
+              <div class="proj-dot">💬</div>
+              <div>
+                <div class="proj-title">Smart Blood Donation App</div>
+                <div class="proj-desc">AI-powered donor-recipient matching with real-time tracking.</div>
+              </div>
+            </div>
+            <div class="project-row">
+              <div class="proj-dot">🔊</div>
+              <div>
+                <div class="proj-title">Voice Bridge</div>
+                <div class="proj-desc">Voice-controlled accessibility app for elders and specially abled users.</div>
+              </div>
+            </div>
+            <div class="project-row">
+              <div class="proj-dot">🤖</div>
+              <div>
+                <div class="proj-title">AI Quote Generator</div>
+                <div class="proj-desc">JS app that creates motivational quotes on demand.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connect-card fade-up" id="connect">
+          <div class="sec-title">📬 Let's Connect</div>
+          <p class="sec-sub">Always open to work!</p>
+          <div class="connect-grid">
+            <a class="connect-item" href="mailto:keshabhatia06@gmail.com">
+              <span class="connect-label">Email</span>
+              <span class="connect-val">keshabhatia06@gmail.com</span>
+            </a>
+            <a class="connect-item" href="https://www.instagram.com/designsby.8?igsh=Njc3MnJhZ3loZm54==" target="_blank">
+              <span class="connect-label">Instagram</span>
+              <span class="connect-val">designsby.8</span>
+            </a>
+            <a class="connect-item" href="#" target="_blank">
+              <span class="connect-label">LinkedIn</span>
+              <span class="connect-val">linkedin.com/in/yourprofile</span>
+            </a>
+            <a class="connect-item" href="https://drive.google.com/uc?export=download&id=11jmrZ5WCJ6OzsfzLgFOnJOOWOdy_vaMS">
+              <span class="connect-label">Resume</span>
+              <span class="connect-val">Download PDF ↓</span>
+            </a>
+          </div>
+          <div style="margin-top:16px;">
+ 
+<form action="https://formspree.io/f/xyklyqnp" method="POST" class="contact-form">
+
+  <input type="text" name="name" placeholder="Your Name" required>
+
+  <input type="email" name="email" placeholder="Your Email" required>
+
+  <textarea name="message" placeholder="Your Message..." required></textarea>
+
+  <button type="submit" class="btn btn-primary">
+    Send Message 🚀
+  </button>
+
+</form>
+</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: DESIGNS -->
+    <div class="right-panel">
+      <div class="card fade-up" id="designs">
+        <div class="sec-title">🎨 My Designs <span class="scroll-hint">↕ scroll</span></div>
+        <p class="sec-sub">Click any card to open the design</p>
+        <div class="designs-scroll">
+
+          <div class="design-item">
+            <a href="https://drive.google.com/file/d/1vbQ9sMXZUfyn6qsAYxeEjVXOdKFloxhw/view" target="_blank">
+              <img src="https://lh3.googleusercontent.com/d/1vbQ9sMXZUfyn6qsAYxeEjVXOdKFloxhw" alt="Design 1"
+                onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=320&fit=crop'">
+              <span class="design-num">Design 1</span>
+              <div class="design-overlay">
+                <span class="design-hover-label">Instagram Carousel</span>
+                <span class="design-open-btn">Open ↗</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="design-item">
+            <a href="https://drive.google.com/file/d/1MoNdRA7KJdD-ljA-87ryhiJg5DrE0GzA/view" target="_blank">
+              <img src="https://lh3.googleusercontent.com/d/1MoNdRA7KJdD-ljA-87ryhiJg5DrE0GzA" alt="Design 2"
+                onerror="this.src='https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=320&fit=crop'">
+              <span class="design-num">Design 2</span>
+              <div class="design-overlay">
+                <span class="design-hover-label">Poster Design</span>
+                <span class="design-open-btn">Open ↗</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="design-item">
+            <a href="https://drive.google.com/file/d/1RTgv1ppenB41YcAo86Wv03mVE7-LkjAI/view" target="_blank">
+              <img src="https://lh3.googleusercontent.com/d/1RTgv1ppenB41YcAo86Wv03mVE7-LkjAI" alt="Design 3"
+                onerror="this.src='https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=600&h=320&fit=crop'">
+              <span class="design-num">Design 3</span>
+              <div class="design-overlay">
+                <span class="design-hover-label">Minimal Ad Design</span>
+                <span class="design-open-btn">Open ↗</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="design-item">
+            <a href="https://drive.google.com/file/d/1RTgv1ppenB41YcAo86Wv03mVE7-LkjAI/view" target="_blank">
+              <img src="https://lh3.googleusercontent.com/d/1RTgv1ppenB41YcAo86Wv03mVE7-LkjAI" alt="Design 4"
+                onerror="this.src='https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=600&h=320&fit=crop'">
+              <span class="design-num">Design 4</span>
+              <div class="design-overlay">
+                <span class="design-hover-label">Creative Graphic</span>
+                <span class="design-open-btn">Open ↗</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="design-item">
+            <a href="#" target="_blank">
+              <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&h=320&fit=crop" alt="Design 5">
+              <span class="design-num">Design 5</span>
+              <div class="design-overlay">
+                <span class="design-hover-label">Social Media Post</span>
+                <span class="design-open-btn">Open ↗</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="design-item">
+            <a href="#" target="_blank">
+              <img src="https://images.unsplash.com/photo-1634986666676-ec8fd927c23d?w=600&h=320&fit=crop" alt="Design 6">
+              <span class="design-num">Design 6</span>
+              <div class="design-overlay">
+                <span class="design-hover-label">Brand Visual</span>
+                <span class="design-open-btn">Open ↗</span>
+              </div>
+            </a>
+          </div>
+
+        </div>
+        <div style="text-align:center; margin-top:14px;">
+          <a href="https://drive.google.com/drive/folders/1-0wg7HdYZspQxaLewXQSXRPkV9cLesk0?usp=sharing" target="_blank" class="btn btn-primary">✨ More Designs ↗</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Made with love ✨ by kesha • <span id="yr"></span></footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) e.target.classList.add('show');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(function(el) { io.observe(el); });
+  function sendMessage(e){
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  const mailLink = `mailto:keshabhatia06@gmail.com?subject=Message from ${name}&body=${message} (Email: ${email})`;
+
+  window.location.href = mailLink;
+}
+</script>
+</body>
+</html>
